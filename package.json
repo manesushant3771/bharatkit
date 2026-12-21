@@ -1,0 +1,12 @@
+{
+  "name": "bharatkit-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/core",
+    "packages/n8n-nodes-bharatkit"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm test --workspaces --if-present"
+  }
+}

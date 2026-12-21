@@ -1,0 +1,37 @@
+{
+  "name": "bharatkit",
+  "version": "0.1.0",
+  "description": "Small, dependency-light helpers for Indian business software: GSTIN/PAN validation, GST calculation, UPI payment links and QR codes, rupees in words, lakh/crore formatting, IFSC and pincode lookup, Indian mobile numbers.",
+  "license": "MIT",
+  "author": "Flowkaar (https://flowkaar.com)",
+  "homepage": "https://github.com/manesushant3771/bharatkit#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/manesushant3771/bharatkit.git", "directory": "packages/core" },
+  "bugs": { "url": "https://github.com/manesushant3771/bharatkit/issues" },
+  "keywords": ["india", "gst", "gstin", "pan", "upi", "upi-qr", "ifsc", "pincode", "rupees", "inr", "lakh", "crore", "amount-in-words", "invoice"],
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/esm/index.d.ts", "default": "./dist/esm/index.js" },
+      "require": { "types": "./dist/cjs/index.d.ts", "default": "./dist/cjs/index.js" }
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && echo '{\"type\":\"commonjs\"}' > dist/cjs/package.json",
+    "test": "npm run build && node --test test/core.test.cjs test/esm.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/qrcode": "^1.5.5",
+    "typescript": "^5.6.0"
+  }
+}

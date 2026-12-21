@@ -1,0 +1,32 @@
+{
+  "name": "n8n-nodes-bharatkit",
+  "version": "0.1.0",
+  "description": "n8n community node for Indian business workflows: validate GSTIN and PAN, calculate GST, amount in words, lakh/crore formatting, UPI payment links and QR codes, IFSC and PIN code lookup, Indian mobile numbers.",
+  "license": "MIT",
+  "author": "Flowkaar (https://flowkaar.com)",
+  "homepage": "https://github.com/manesushant3771/bharatkit/tree/main/packages/n8n-nodes-bharatkit#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/manesushant3771/bharatkit.git", "directory": "packages/n8n-nodes-bharatkit" },
+  "keywords": ["n8n-community-node-package", "n8n", "india", "gst", "gstin", "upi", "ifsc", "pincode", "rupees"],
+  "main": "index.js",
+  "files": ["dist", "index.js", "README.md", "LICENSE"],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [],
+    "nodes": ["dist/nodes/BharatKit/BharatKit.node.js"]
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && cp nodes/BharatKit/bharatkit.svg dist/nodes/BharatKit/",
+    "test": "npm run build && node --test test/node.test.cjs"
+  },
+  "dependencies": {
+    "bharatkit": "^0.1.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "n8n-workflow": "^1.82.0",
+    "typescript": "^5.6.0"
+  }
+}
