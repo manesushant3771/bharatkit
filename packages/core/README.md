@@ -3,7 +3,9 @@
 Small, tested helpers for software that serves Indian businesses. Works in Node 18+ and modern bundlers, ESM and CommonJS, with TypeScript types.
 
 ```bash
-npm install bharatkit
+npx jsr add @flowkaar/bharatkit     # npm, pnpm, yarn (from JSR)
+deno add jsr:@flowkaar/bharatkit     # Deno
+npm install bharatkit                # npm registry (coming soon)
 ```
 
 | Area | Functions |
