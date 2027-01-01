@@ -1,6 +1,6 @@
 {
   "name": "bharatkit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Small, dependency-light helpers for Indian business software: GSTIN/PAN format checks, GST calculation, UPI payment links and QR codes, rupees in words, lakh/crore formatting, IFSC and pincode lookup, Indian mobile numbers.",
   "license": "MIT",
   "author": "Flowkaar (https://flowkaar.com)",
