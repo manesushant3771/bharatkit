@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-bharatkit",
   "version": "0.1.0",
-  "description": "n8n community node for Indian business workflows: validate GSTIN and PAN, calculate GST, amount in words, lakh/crore formatting, UPI payment links and QR codes, IFSC and PIN code lookup, Indian mobile numbers.",
+  "description": "n8n community node for Indian business workflows: check GSTIN and PAN format, calculate GST, amount in words, lakh/crore formatting, UPI payment links and QR codes, IFSC and PIN code lookup, Indian mobile numbers.",
   "license": "MIT",
   "author": "Flowkaar (https://flowkaar.com)",
   "homepage": "https://github.com/manesushant3771/bharatkit/tree/main/packages/n8n-nodes-bharatkit#readme",

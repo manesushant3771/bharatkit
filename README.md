@@ -1,6 +1,6 @@
 # BharatKit
 
-Open-source building blocks for software that serves Indian businesses: GSTIN and PAN validation, GST calculation, UPI payment links and QR codes, rupees in words, lakh/crore formatting, IFSC and PIN code lookup, and Indian mobile numbers.
+Open-source building blocks for software that serves Indian businesses: GSTIN and PAN format checks, GST calculation, UPI payment links and QR codes, rupees in words, lakh/crore formatting, IFSC and PIN code lookup, and Indian mobile numbers.
 
 | Package | What it is |
 | --- | --- |
@@ -10,10 +10,12 @@ Open-source building blocks for software that serves Indian businesses: GSTIN an
 ```js
 import { parseGstin, rupeesInWords, upiPaymentLink } from 'bharatkit';
 
-parseGstin('27AAPFU0939F1ZV').state;   // 'Maharashtra'
+parseGstin('27AAPFU0939F1ZV').state;   // 'Maharashtra' (offline format check)
 rupeesInWords(4999);                     // 'Rupees Four Thousand Nine Hundred Ninety Nine Only'
 upiPaymentLink({ vpa: 'shop@okicici', amount: 499 });
 ```
+
+The GSTIN check runs offline. `valid: true` means the number has a valid format, not that it is registered or active.
 
 ## Develop
 

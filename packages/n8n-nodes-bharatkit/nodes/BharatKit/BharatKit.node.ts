@@ -35,11 +35,11 @@ const properties: INodeProperties[] = [
     options: [
       { name: 'Amount in Words', value: 'amountInWords', action: 'Write an amount in words', description: 'Rupees and paise in words, Indian system (lakh, crore)' },
       { name: 'Calculate GST', value: 'calculateGst', action: 'Calculate GST', description: 'Split an amount into taxable value, CGST, SGST or IGST' },
+      { name: 'Check GSTIN Format', value: 'validateGstin', action: 'Check the format of a GSTIN', description: 'Offline check of format, state code and check digit. Does not confirm the GSTIN is registered or active.' },
       { name: 'Format Rupees', value: 'formatInr', action: 'Format a rupee amount', description: '₹1,50,000.00 or ₹1.5 L' },
       { name: 'Look Up IFSC', value: 'lookupIfsc', action: 'Look up a bank branch by IFSC', description: 'Bank, branch, city and state for an IFSC code' },
       { name: 'Look Up PIN Code', value: 'lookupPincode', action: 'Look up a PIN code', description: 'District, state and post offices for a PIN code' },
       { name: 'UPI Payment Link', value: 'upiLink', action: 'Create a UPI payment link', description: 'upi://pay link, and optionally a QR code image' },
-      { name: 'Validate GSTIN', value: 'validateGstin', action: 'Validate a GSTIN', description: 'Check format, state and check digit; extract PAN and state' },
       { name: 'Validate Mobile Number', value: 'validateMobile', action: 'Validate an Indian mobile number', description: 'Normalise to +91 format and build a WhatsApp link' },
       { name: 'Validate PAN', value: 'validatePan', action: 'Validate a PAN', description: 'Check PAN format and holder type' },
     ],
