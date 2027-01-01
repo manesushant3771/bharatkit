@@ -23,7 +23,7 @@ npm install bharatkit                # npm registry (coming soon)
 ```js
 import { parseGstin, calculateGst, rupeesInWords, formatINR, upiPaymentLink, upiQrDataUrl } from 'bharatkit';
 
-parseGstin('27AAPFU0939F1ZV');
+parseGstin('27AAPFU0939F1ZV'); // offline: valid means valid format
 // { valid: true, state: 'Maharashtra', pan: 'AAPFU0939F', panHolderType: 'Firm / LLP', ... }
 
 parseGstin('27AAPFU0939F1ZA').reason; // 'Check digit should be V'
@@ -55,7 +55,7 @@ await lookupPincode('411018');     // district, state, post offices
 
 ## What the checks do and don't prove
 
-- **GSTIN** checks format, state code and the official check digit. It does not prove the GSTIN is active; for that use the GST portal or a GSP API.
+- **GSTIN** checks format, state code and the official check digit, all offline. `valid: true` means "valid format", not "verified". It does not prove the GSTIN is registered or active; for that use the GST portal or a GSP API.
 - **PAN** checks format only. PAN has no public checksum.
 - **UPI ID** checks shape only. Only the payer's app can confirm the account exists.
 

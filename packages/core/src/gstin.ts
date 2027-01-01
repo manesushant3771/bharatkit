@@ -5,6 +5,7 @@ const CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const GSTIN_RE = /^[0-9]{2}[A-Z]{3}[ABCFGHJLPT][A-Z][0-9]{4}[A-Z][1-9A-Z][A-Z0-9][0-9A-Z]$/;
 
 export interface GstinInfo {
+  /** True when the format is valid. Does not mean the GSTIN is registered or active. */
   valid: boolean;
   gstin: string;
   reason?: string;
@@ -39,7 +40,10 @@ export function gstinCheckDigit(first14: string): string {
   return CHARS[(36 - (sum % 36)) % 36];
 }
 
-/** Full GSTIN check: format, state code and check digit. Works offline. */
+/**
+ * Offline GSTIN format check: structure, state code and check digit.
+ * A valid format does not mean the GSTIN is registered or active.
+ */
 export function parseGstin(gstin: string): GstinInfo {
   const g = normalizeGstin(gstin);
   if (g.length !== 15) return { valid: false, gstin: g, reason: 'GSTIN must be 15 characters' };
@@ -64,7 +68,10 @@ export function parseGstin(gstin: string): GstinInfo {
   };
 }
 
-/** True when the GSTIN has the right format, a known state code and a correct check digit. */
+/**
+ * True when the GSTIN has a valid format: right structure, known state code and
+ * correct check digit. Does not check that it is registered or active.
+ */
 export function isValidGstin(gstin: string): boolean {
   return parseGstin(gstin).valid;
 }
